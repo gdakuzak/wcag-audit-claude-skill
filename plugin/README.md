@@ -17,15 +17,6 @@ Ask Claude to audit any web page or HTML file for accessibility. Trigger phrases
 
 The skill accepts URLs, local HTML files, or uploaded files as input.
 
-## Evaluation results
-
-Tested across 10 purpose-built test pages with 56 documented accessibility failures:
-
-- **100% true positive rate** — all 56 known failures detected
-- **0 false positives** — verified by manual investigation
-- **28 success criteria** covered across all four WCAG principles
-- Caught real SC 1.4.11 failures that the test designer missed
-
 ## Components
 
 | Component | Purpose |

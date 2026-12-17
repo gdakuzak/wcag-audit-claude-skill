@@ -110,6 +110,23 @@ technique (invisible expanded touch target) is a valid fix.
 entirely hidden by other content. Check for `z-index` issues, sticky headers covering focused
 elements, overlapping modals.
 
+**Not tested** — this review reads source code. If 1.4.4, 1.4.10, 1.4.12 or 2.4.11 weren't
+checked in a rendered browser and the source gives no conclusive evidence, mark them Warning with
+"not tested in browser", never Pass.
+
+### Conformance Scope (WCAG 2.2 section 5)
+
+A verdict covers only what was audited. Check and state in the report:
+- **Full pages** (5.2.2) — the whole page, including every responsive variation (breakpoints).
+- **Complete processes** (5.2.3) — a step of a checkout/sign-up can't pass alone; list the steps
+  that were not audited.
+- **Accessibility supported** (5.2.4) — flag techniques that assistive technologies don't support.
+- **Non-interference** (5.2.5) — 1.4.2, 2.1.2, 2.2.2 and 2.3.1 apply to all content, including
+  third-party embeds and content not relied upon for conformance.
+
+The report is not a formal conformance claim (5.3, optional). If third-party content or missing
+language support prevents conformance, mention the partial conformance statements (5.4, 5.5).
+
 ### Phase 5: Report Generation
 
 Generate a professional, self-contained HTML audit report. The report should be visually polished
@@ -122,7 +139,7 @@ Report structure:
 4. **Color contrast table** — every pair tested, with foreground/background swatches,
    computed ratio, required ratio, and pass/fail badge
 5. **Full criteria review table** — all 55 criteria with status and evidence/notes
-6. **Footer** — methodology note, audit date
+6. **Footer** — methodology note, conformance scope (what was and wasn't audited), audit date
 
 Design notes for the report HTML:
 - Self-contained (inline CSS, no external dependencies except Google Fonts)

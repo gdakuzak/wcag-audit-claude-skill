@@ -1,7 +1,7 @@
 {
   "name": "wcag-audit",
-  "version": "1.1.0",
-  "description": "Comprehensive WCAG 2.2 AA accessibility auditing with programmatic contrast verification and professional audit reports. Evaluated at 100% detection rate across 56 known failures.",
+  "version": "1.2.0",
+  "description": "Comprehensive WCAG 2.2 AA accessibility auditing with programmatic contrast verification and professional audit reports.",
   "author": {
     "name": "Michael Hanegan"
   },

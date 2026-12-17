@@ -87,7 +87,8 @@ Exceptions: logos, text that's part of a photo/illustration.
 ### SC 1.4.10 Reflow (Level AA)
 Content reflows at 320px width (400% zoom on a 1280px viewport) without horizontal
 scrolling. Check for fixed-width containers, `overflow-x: auto` on body content,
-two-dimensional scrolling requirements. Data tables and complex diagrams are exempt.
+two-dimensional scrolling requirements. Content that scrolls horizontally must likewise work at
+a height of 256px without vertical scrolling. Data tables and complex diagrams are exempt.
 
 ### SC 1.4.11 Non-text Contrast (Level AA)
 **3:1 ratio** against adjacent colors required for:
@@ -95,6 +96,9 @@ two-dimensional scrolling requirements. Data tables and complex diagrams are exe
 - Focus indicators (outlines, rings)
 - Graphical objects needed to understand content (icons, chart segments)
 - Custom form controls (checkboxes, toggles, sliders) in every state
+
+Exempt: inactive (disabled) components, appearance set by the user agent and not modified by the
+author, and graphics whose particular presentation is essential.
 
 ### SC 1.4.12 Text Spacing (Level AA)
 Content must remain functional with: line height ≥ 1.5× font size, paragraph spacing ≥ 2×
@@ -129,8 +133,11 @@ adjusted, or extended with a warning of at least 20 seconds. Look for `setTimeou
 redirects/logouts and `<meta http-equiv="refresh">`.
 
 ### SC 2.2.2 Pause, Stop, Hide (Level A)
-Moving, blinking, scrolling or auto-updating content that starts automatically and lasts
-> 5 seconds (carousels, marquees, tickers, animated backgrounds) needs a pause/stop/hide control.
+Moving, blinking or scrolling content that starts automatically, lasts more than 5 seconds and
+is shown alongside other content (carousels, marquees, animated backgrounds) needs a
+pause/stop/hide control. Auto-updating content that starts automatically and is shown alongside
+other content (tickers, live feeds) needs pause/stop/hide or frequency control, with **no
+5-second threshold**. Essential movement or updating is exempt.
 
 ### SC 2.3.1 Three Flashes or Below Threshold (Level A)
 Nothing flashes more than 3 times per second. Check fast CSS `animation`s toggling
@@ -201,7 +208,9 @@ the file picker.
 Interactive targets must be at least **24×24 CSS pixels**, OR have sufficient spacing
 (so a 24px circle centered on the target doesn't intersect other targets or their circles).
 Common failures: small navigation dots, tiny close buttons, densely packed icon buttons.
-Inline links in body text are exempt.
+Also exempt: inline targets (e.g. links in a sentence); an equivalent control on the same page
+that meets the size; size set by the user agent and not modified by the author; presentation
+that is essential or legally required.
 Fix: use `::before`/`::after` pseudo-elements to create invisible 24px hit areas.
 
 ---
